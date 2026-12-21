@@ -233,11 +233,31 @@
 {#if !original}
   <main class="empty">
     <div class="intro">
-      <h1>Free Image Upscaler</h1>
-      <p>
-        Upscale photos and anime ×2 or ×4 with Real-ESRGAN, running on your GPU in the browser.
-        Nothing is uploaded.
+      <h1>Enlarge images with local AI—nothing leaves your device</h1>
+      <p class="hero-lead">
+        Push product photos, vintage portraits, app screenshots, or print-bound artwork to ×2 or ×4
+        using Real-ESRGAN inside your browser. WebGPU speeds things up when your GPU allows it; WASM
+        keeps the same models working everywhere. Downloads are PNG or JPEG with no watermark and no
+        cloud upload step.
       </p>
+      <ul class="feature-cards" aria-label="Key features">
+        <li>
+          <strong>On-device inference</strong>
+          <span>WebGPU acceleration with a WASM fallback—models run in a local worker, not on our servers.</span>
+        </li>
+        <li>
+          <strong>Private by design</strong>
+          <span>Open files from disk or paste from the clipboard; pixels are not sent to an upscaling API.</span>
+        </li>
+        <li>
+          <strong>Unmarked exports</strong>
+          <span>Save full-resolution results free of logos, credits burned in, or paywalled download tiers.</span>
+        </li>
+        <li>
+          <strong>Everyday workflows</strong>
+          <span>Shop listings, family scans, bug-report captures, and pre-press sizing—with photo and anime models.</span>
+        </li>
+      </ul>
       <Dropzone onfile={handleFile} error={dropError} />
       <AdSlot adSlot="nativeBelowResult" className="ad-native-home" label="Sponsored" />
     </div>
@@ -375,20 +395,48 @@
     padding: 2rem 1rem;
   }
   .intro {
-    max-width: 440px;
+    max-width: 520px;
     text-align: center;
   }
   .intro h1 {
-    font-size: 20px;
+    font-size: 22px;
     font-weight: 600;
     color: var(--color-text);
-    margin: 0 0 0.5rem;
+    margin: 0 0 0.75rem;
+    line-height: 1.35;
   }
-  .intro p {
+  .hero-lead {
     font-size: 14px;
     color: var(--color-muted);
     line-height: 1.55;
+    margin: 0 0 1.25rem;
+    text-align: left;
+  }
+  .feature-cards {
+    list-style: none;
     margin: 0 0 1.5rem;
+    padding: 0;
+    display: grid;
+    gap: 0.65rem;
+    text-align: left;
+  }
+  .feature-cards li {
+    padding: 0.65rem 0.75rem;
+    border: 1px solid var(--color-line);
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--color-panel) 80%, transparent);
+  }
+  .feature-cards strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: 0.2rem;
+  }
+  .feature-cards span {
+    font-size: 12px;
+    color: var(--color-muted);
+    line-height: 1.45;
   }
   .drop-overlay {
     position: fixed;

@@ -14,7 +14,7 @@
         <span class="brand__mark">↑</span>
         <span class="brand__text">
           <strong>{SITE.name}</strong>
-          <small>Real-ESRGAN ×2 / ×4 · nothing uploaded</small>
+          <small>Local WebGPU / WASM AI · no upload · no watermark</small>
         </span>
       </a>
       <nav class="nav" aria-label="Main">

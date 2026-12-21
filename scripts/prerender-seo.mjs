@@ -1,7 +1,13 @@
 #!/usr/bin/env node
 import fs from "node:fs";
 import path from "node:path";
-import { buildHomeSeoBodyHtml, homeFaqForJsonLd } from "./home-seo-html.mjs";
+import {
+  buildHomeSeoBodyHtml,
+  homeFaqForJsonLd,
+  homeHeroH1,
+  homeHeroLeadHtml,
+  homeFeatureCardsHtml,
+} from "./home-seo-html.mjs";
 
 const HOST = "https://free-image-upscaler.web-free.site";
 const SITE_NAME = "Free Image Upscaler";
@@ -92,9 +98,9 @@ const pages = [
   },
 ];
 
-const homeTitle = "Free Image Upscaler — AI ×2/×4 photo enlarger in your browser";
+const homeTitle = "Free Image Upscaler | Local AI Enlarger (×2 & ×4) — No Upload, No Watermark";
 const homeDescription =
-  "Upscale photos and anime art ×2 or ×4 with Real-ESRGAN in your browser. Free, private, no upload—WebGPU and WASM powered.";
+  "Enlarge product photos, portraits, screenshots, and print masters on your device with Real-ESRGAN. WebGPU or WASM in-browser AI—free PNG/JPEG exports, zero server upload.";
 
 function upsertMeta(html, { url, title, description }) {
   let out = html;
@@ -158,7 +164,8 @@ function buildHomeJsonLd() {
     operatingSystem: "Any",
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     description: homeDescription,
-    featureList: "Real-ESRGAN ×2 and ×4 upscaling, photo and anime models, compare view, PNG/JPEG download, client-side only",
+    featureList:
+      "Local WebGPU and WASM Real-ESRGAN; ×2 and ×4 enlargement; general and anime models; zero server upload; watermark-free PNG and JPEG export; split and side-by-side compare",
   };
   const faq = {
     "@context": "https://schema.org",
@@ -182,7 +189,7 @@ function patchHome() {
   if (!html.includes(marker)) {
     html = html.replace("</head>", `${jsonLd}\n  </head>`);
   }
-  const homeBody = `<section id="seo-prerender" class="seo-prerender"><h1>Free Image Upscaler</h1>${buildHomeSeoBodyHtml()}</section>`;
+  const homeBody = `<section id="seo-prerender" class="seo-prerender"><h1>${homeHeroH1()}</h1>${homeHeroLeadHtml()}${homeFeatureCardsHtml()}${buildHomeSeoBodyHtml()}</section>`;
   html = injectMount(html, homeBody);
   fs.writeFileSync(indexPath, html);
 }

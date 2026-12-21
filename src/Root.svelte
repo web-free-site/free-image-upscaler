@@ -32,7 +32,7 @@
 <SiteLayout {fullscreen}>
   {#if onHome}
   {#if fullscreen}
-    <h1 class="sr-only">Free Image Upscaler</h1>
+    <h1 class="sr-only">Enlarge images with local AI—nothing leaves your device</h1>
   {/if}
     <AdSlot adSlot="betweenToolContent728x90" className="ad-home-mid" label="Sponsored" />
     <App bind:fullscreen />

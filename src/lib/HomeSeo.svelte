@@ -20,54 +20,52 @@
 </svelte:head>
 
 <section id="home-seo" class="home-seo" aria-labelledby="home-seo-title">
-  <h2 id="home-seo-title">About this free AI image upscaler</h2>
+  <h2 id="home-seo-title">Why use a browser-based AI upscaler?</h2>
   <p>
-    <strong>Free Image Upscaler</strong> enlarges JPEG, PNG, WebP, and HEIC photos ×2 or ×4 using
-    Real-ESRGAN super-resolution models that run completely inside your browser. Unlike cloud upscalers
-    that send your picture to a remote server, this tool keeps every pixel on your machine: you pick a
-    file from disk, the ONNX runtime loads the model from this site, and inference happens in a Web
-    Worker with WebGPU or WebAssembly.
+    <strong>Free Image Upscaler</strong> is a practical enlarger for photographers, shop owners, and
+    anyone fixing undersized files before print or web. It applies Real-ESRGAN super-resolution at ×2 or
+    ×4 while your image stays on disk: decoding, tiling, and inference run in a Web Worker backed by
+    WebGPU or WebAssembly through onnxruntime-web—not on a remote GPU farm.
   </p>
   <p>
-    That design matters for privacy, speed on good hardware, and predictable cost: there is no account,
-    no API key, and no per-image fee. You get a practical photo enlarger and anime upscaler in one
-    page, with a split or side-by-side compare view so you can judge faces, hair, and fine text before
-    you download.
+    That local-first setup protects client work and personal albums, avoids queue times on busy APIs,
+    and keeps pricing simple (free, no sign-up). A built-in compare view lets you check skin texture,
+    fabric weave, or screenshot type before you commit to a download.
   </p>
 
-  <h2>How to upscale an image in five steps</h2>
+  <h2>Five steps from file to sharper pixels</h2>
   <ol class="home-seo-steps">
     {#each homeSeo.steps as step, i}
       <li><strong>Step {i + 1}.</strong> {step}</li>
     {/each}
   </ol>
   <p>
-    If you are new to super-resolution, read our
-    <a href={homeSeo.guideUrl}>hub guide to upscaling in the browser</a>
-    or the on-site walkthrough at
-    <a href="/how-to-upscale-an-image-in-the-browser">how to upscale an image in the browser</a>. For
-    print sizing, see <a href="/upscale-a-photo-for-print">upscale a photo for print</a>; for soft
-    originals, try <a href="/enhance-a-blurry-photo">enhance a blurry photo</a>.
+    New to super-resolution? Start with our
+    <a href={homeSeo.guideUrl}>browser upscaling walkthrough on web-free.site</a>
+    or the in-app article
+    <a href="/how-to-upscale-an-image-in-the-browser">how to upscale an image in the browser</a>. Headed
+    to a print shop? Read <a href="/upscale-a-photo-for-print">upscale a photo for print</a>. Soft
+    originals may also benefit from
+    <a href="/enhance-a-blurry-photo">enhance a blurry photo</a>.
   </p>
 
-  <h2>Privacy and in-browser processing</h2>
+  <h2>Your files stay on your hardware</h2>
   <p>
-    We do not receive, store, or analyze your images on a backend. Model weights and runtime code
-    download to your browser cache like any other static asset, but your creative work stays local. You
-    can use the tool offline after models are cached, subject to browser storage limits. Because
-    processing uses your CPU or GPU, very large outputs may take longer on older phones; the app can
-    suggest downscaling an oversized input before a ×4 run so you stay within safe memory limits.
+    We do not operate an image-ingest API or retention bucket. ONNX weights load like static files and
+    can remain cached for offline sessions within your browser’s storage limits.     Heavy ×4 jobs use your GPU or CPU time; if an input would exceed safe memory, the app can offer to
+    shrink it first rather than crash the tab.
   </p>
 
-  <h2>Common use cases</h2>
+  <h2>Where people use it</h2>
   <ul class="home-seo-uses">
     {#each homeSeo.useCases as use}
       <li>{use}</li>
     {/each}
   </ul>
   <p>
-    Real-ESRGAN adds plausible detail—it cannot invent perfect focus from extreme blur—but it is a strong
-    last step before layout, thumbnails, or print orders when your source file is only slightly too small.
+    Super-resolution reconstructs believable detail—it will not fully reverse severe motion blur—but it
+    is a solid finishing step when a catalog shot, scan, or capture is only a little too small for the
+    layout you need.
   </p>
 
   <h2 id="home-seo-faq">Frequently asked questions</h2>
@@ -81,8 +79,9 @@
   </div>
 
   <p class="home-seo-hub">
-    Explore more utilities on <a href={SITE.hubUrl}>web-free.site</a> or follow the step-by-step
-    <a href={homeSeo.guideUrl}>Free Image Upscaler guide</a> on the hub.
+    More free browser utilities live on <a href={SITE.hubUrl}>web-free.site</a>. For a longer editorial
+    guide, see the hub’s
+    <a href={homeSeo.guideUrl}>Free Image Upscaler tutorial</a>.
   </p>
 </section>
 
